@@ -13,6 +13,6 @@ These four steps are independent and may be configured independently. You may us
 
 To read more about the above steps, follow the links below:
 
-- [Data extractor](DataExtractor.md)
+- [Data extractor](DataExtractor)
 - ​
 
