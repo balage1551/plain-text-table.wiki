@@ -313,3 +313,37 @@ And the output will be:
 +-----------+
 ```
 
+## Custom data converters
+
+When the built-in converters can't fit to our business need, a custom converter can be created by implementing the `DataConverter<T>` interface. 
+
+The interface is a functional interface, therefore when there is no custom parameter and no state of your converter, you can directly pass a lambda expression for the `withDataConverter` function.
+
+In the following example, there is a collection type column and we would like to list the contents, separated by semicolons and sorted.
+
+```java
+TableFormatter<List<Integer>> formatter = new TableFormatter.Builder<List<Integer>>()
+       .withColumn(new ColumnDefinition.StatelessBuilder<List<Integer>, List<Integer>>()
+       			.withTitle("List")
+                .withDataConverter((c) -> c == null ? null : 
+                		c.stream().sorted().map(i -> "" + i).collect(Collectors.joining("; ")))
+                .withDataExtractor(d -> d)
+            .build())
+        .build();
+
+List<List<Integer>> data = Collections.singletonList(new ArrayList<>(
+		Arrays.asList(new Integer[] { 42, 1, 1551, -2 })));
+
+System.out.println(formatter.apply(data));
+```
+
+And the output it produce:
+
+```
++-----------------+
+| List            |
++-----------------+
+| -2; 1; 42; 1551 |
++-----------------+
+```
+
