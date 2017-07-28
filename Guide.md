@@ -36,8 +36,8 @@ Let's configure a simple column:
 
 ```java
  TableFormatter<Foo1> formatter = new TableFormatter.Builder<Foo1>()
- 		.withColumn(new ColumnDefinition.StatelessBuilder<Foo1, Integer>()
-        		.withTitle("bar")
+         .withColumn(new ColumnDefinition.StatelessBuilder<Foo1, Integer>()
+                .withTitle("bar")
                 .withDataExtractor(foo -> foo.getBar())
                 .withDataConverter(NumberDataConverter.defaultIntegerFormatter())
                 .withCellContentFormatter(CellContentFormatter.rightAlignedCell())

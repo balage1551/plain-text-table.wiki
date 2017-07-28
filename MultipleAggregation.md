@@ -32,28 +32,28 @@ We will use the following data as input:
 
 ```java
 private class SubTotalDemoRecord {
-	private String fruit;
-	private int quarter;
-	private Double quantity;
+    private String fruit;
+    private int quarter;
+    private Double quantity;
 
-	public SubTotalDemoRecord(String fruit, int quarter, Double quantity) {
-		super();
-		this.fruit = fruit;
-		this.quarter = quarter;
-		this.quantity = quantity;
-	}
+    public SubTotalDemoRecord(String fruit, int quarter, Double quantity) {
+        super();
+        this.fruit = fruit;
+        this.quarter = quarter;
+        this.quantity = quantity;
+    }
 
-	public String getFruit() {
-		return fruit;
-	}
+    public String getFruit() {
+        return fruit;
+    }
 
-	public int getQuarter() {
-		return quarter;
-	}
+    public int getQuarter() {
+        return quarter;
+    }
 
-	public Double getQuantity() {
-		return quantity;
-	}
+    public Double getQuantity() {
+        return quantity;
+    }
 }
 ```
 
@@ -83,19 +83,19 @@ First, have an quick overview of the whole configuration:
 
 ```java
 TableFormatter<SubTotalDemoRecord> formatter = new TableFormatter.Builder<SubTotalDemoRecord>()
-		.withHeading("Subtotal demo")
-		.withBorderFormatter(
-  			new BorderFormatter.Builder(DefaultFormatters.ASCII_LINEDRAW_DOUBLE).build())
-		.withColumn(new ColumnDefinition.StatefulBuilder<SubTotalDemoRecord,
-                    				SubTotalDemoAggregator, String>()
-				.withTitle("Fruit")
-				.withAggregateRowConstant(SubTotalDemoAggrRowId.TOTAL, "GRAND TOTAL")
-				.withDataExtractor(new StatefulDataExtractor<>(
-						(o, s) -> {
-							s.actFruit = o.getFruit();
-							return o.getFruit();
-						},
-						() -> new SubTotalDemoAggregator(),
+        .withHeading("Subtotal demo")
+        .withBorderFormatter(
+              new BorderFormatter.Builder(DefaultFormatters.ASCII_LINEDRAW_DOUBLE).build())
+        .withColumn(new ColumnDefinition.StatefulBuilder<SubTotalDemoRecord,
+                                    SubTotalDemoAggregator, String>()
+                .withTitle("Fruit")
+                .withAggregateRowConstant(SubTotalDemoAggrRowId.TOTAL, "GRAND TOTAL")
+                .withDataExtractor(new StatefulDataExtractor<>(
+                        (o, s) -> {
+                            s.actFruit = o.getFruit();
+                            return o.getFruit();
+                        },
+                        () -> new SubTotalDemoAggregator(),
                         (k, s) -> {
                             if (k == SubTotalDemoAggrRowId.FRUIT_TOTAL) {
                               return s.actFruit + " total";
@@ -103,38 +103,38 @@ TableFormatter<SubTotalDemoRecord> formatter = new TableFormatter.Builder<SubTot
                               return null;
                             }
                         }))
-				.withCellContentFormatter(
-                  		new CellContentFormatter.Builder().withMinWidth(8).build())
-				.build())
-		.withColumn(new ColumnDefinition.StatelessBuilder<SubTotalDemoRecord, Integer>()
-				.withTitle("Quarter")
-				.withDataExtractor(o -> o.getQuarter())
-				.withCellContentFormatter(CellContentFormatter.rightAlignedCell())
-				.build())
-		.withColumn(new ColumnDefinition.StatefulBuilder<SubTotalDemoRecord, 
-                    		SubTotalDemoAggregator, Double>()
-				.withTitle("Quantity")
-				.withCellContentFormatter(CellContentFormatter.rightAlignedCell())
-				.withDataConverter(NumberDataConverter.defaultDoubleFormatter())
-				.withDataExtractor(new StatefulDataExtractor<>((o, s) -> {
-					double v = o.getQuantity();
-					s.totalSum += v;
-					s.fruitSum += v;
-					return v;
-				}, () -> new SubTotalDemoAggregator(), (k, s) -> {
-					switch ((SubTotalDemoAggrRowId) k) {
-					case FRUIT_TOTAL:
-						double t = s.fruitSum;
-						s.fruitSum = 0;
-						return t;
-					case TOTAL:
-						return s.totalSum;
-					default:
-						return null;
-					}
-				}))
-				.build())
-		.build();
+                .withCellContentFormatter(
+                          new CellContentFormatter.Builder().withMinWidth(8).build())
+                .build())
+        .withColumn(new ColumnDefinition.StatelessBuilder<SubTotalDemoRecord, Integer>()
+                .withTitle("Quarter")
+                .withDataExtractor(o -> o.getQuarter())
+                .withCellContentFormatter(CellContentFormatter.rightAlignedCell())
+                .build())
+        .withColumn(new ColumnDefinition.StatefulBuilder<SubTotalDemoRecord, 
+                            SubTotalDemoAggregator, Double>()
+                .withTitle("Quantity")
+                .withCellContentFormatter(CellContentFormatter.rightAlignedCell())
+                .withDataConverter(NumberDataConverter.defaultDoubleFormatter())
+                .withDataExtractor(new StatefulDataExtractor<>((o, s) -> {
+                    double v = o.getQuantity();
+                    s.totalSum += v;
+                    s.fruitSum += v;
+                    return v;
+                }, () -> new SubTotalDemoAggregator(), (k, s) -> {
+                    switch ((SubTotalDemoAggrRowId) k) {
+                    case FRUIT_TOTAL:
+                        double t = s.fruitSum;
+                        s.fruitSum = 0;
+                        return t;
+                    case TOTAL:
+                        return s.totalSum;
+                    default:
+                        return null;
+                    }
+                }))
+                .build())
+        .build();
 ```
 
 Let's go into the important details.
@@ -145,8 +145,8 @@ In the fruit column, we would like to print "XXX total" as title for each subtot
 
 ```java
 (o, s) -> {
-	s.actFruit = o.getFruit();
-	return o.getFruit();
+    s.actFruit = o.getFruit();
+    return o.getFruit();
 }
 ```
 
@@ -155,9 +155,9 @@ to be able to return customized value in the aggregator extractor:
 ```java
 (k, s) -> {
         if (k == SubTotalDemoAggrRowId.FRUIT_TOTAL) {
-		    return s.actFruit + " total";
+            return s.actFruit + " total";
         } else {
-       	    return null;
+               return null;
         }
 }
 ```
@@ -185,16 +185,16 @@ While the aggregator extractor returns the appropriate value for each key:
 
 ```java
 (k, s) -> {
-	switch ((SubTotalDemoAggrRowId) k) {
-	case FRUIT_TOTAL:
-		double t = s.fruitSum;
-		s.fruitSum = 0;
-		return t;
-	case TOTAL:
-		return s.totalSum;
-	default:
-		return null;
-	}
+    switch ((SubTotalDemoAggrRowId) k) {
+    case FRUIT_TOTAL:
+        double t = s.fruitSum;
+        s.fruitSum = 0;
+        return t;
+    case TOTAL:
+        return s.totalSum;
+    default:
+        return null;
+    }
 }
 ```
 

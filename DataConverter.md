@@ -249,7 +249,7 @@ public class DateTimeExample {
                 .withColumn(new ColumnDefinition.StatelessBuilder<Data, LocalTime>()
                         .withTitle("time (custom)")
                         .withDataConverter(new TimeDataConverter(
-                          	  DateTimeFormatter.ofPattern("hh:mm a", Locale.UK)))
+                                DateTimeFormatter.ofPattern("hh:mm a", Locale.UK)))
                         .withDataExtractor(d -> d.getTime())
                         .build())
                 .withColumn(new ColumnDefinition.StatelessBuilder<Data, LocalDateTime>()
@@ -261,7 +261,7 @@ public class DateTimeExample {
                 .build();
 
         List<Data> data = Collections.singletonList(
-          		new Data(LocalDate.now(), LocalTime.now(), LocalDateTime.now()));
+                  new Data(LocalDate.now(), LocalTime.now(), LocalDateTime.now()));
 
         System.out.println(formatter.apply(data));
     }
@@ -324,15 +324,15 @@ In the following example, there is a collection type column and we would like to
 ```java
 TableFormatter<List<Integer>> formatter = new TableFormatter.Builder<List<Integer>>()
        .withColumn(new ColumnDefinition.StatelessBuilder<List<Integer>, List<Integer>>()
-       			.withTitle("List")
+                   .withTitle("List")
                 .withDataConverter((c) -> c == null ? null : 
-                		c.stream().sorted().map(i -> "" + i).collect(Collectors.joining("; ")))
+                        c.stream().sorted().map(i -> "" + i).collect(Collectors.joining("; ")))
                 .withDataExtractor(d -> d)
             .build())
         .build();
 
 List<List<Integer>> data = Collections.singletonList(new ArrayList<>(
-		Arrays.asList(new Integer[] { 42, 1, 1551, -2 })));
+        Arrays.asList(new Integer[] { 42, 1, 1551, -2 })));
 
 System.out.println(formatter.apply(data));
 ```

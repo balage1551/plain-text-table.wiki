@@ -52,10 +52,10 @@ The string converter should escape the double quotes (`"`) character and wrap th
 ```java
 private static class CsvStringDataConverter<T> implements DataConverter<T> {
 
-   	@Override
-   	public String convert(T d) {
-   		return d == null ? null : 
-          		"\"" + d.toString().replaceAll(Pattern.quote("\""), "\"\"") + "\"";
+       @Override
+       public String convert(T d) {
+           return d == null ? null : 
+                  "\"" + d.toString().replaceAll(Pattern.quote("\""), "\"\"") + "\"";
     }
 }
 ```
@@ -67,7 +67,7 @@ NumberFormat csvDoubleFormatter = NumberFormat.getInstance();
 csvDoubleFormatter.setGroupingUsed(false);
 csvDoubleFormatter.setRoundingMode(RoundingMode.HALF_UP);
 NumberDataConverter<Double> csvDoubleConverter = 
-		new NumberDataConverter<>(csvDoubleFormatter);
+        new NumberDataConverter<>(csvDoubleFormatter);
 
 NumberFormat csvIntegerFormatter = NumberFormat.getInstance();
 csvIntegerFormatter.setMaximumFractionDigits(0);
@@ -75,14 +75,14 @@ csvIntegerFormatter.setMinimumFractionDigits(0);
 csvIntegerFormatter.setGroupingUsed(false);
 csvIntegerFormatter.setRoundingMode(RoundingMode.UNNECESSARY);
 NumberDataConverter<Integer> csvIntegerConverter = 
-    	new NumberDataConverter<>(csvIntegerFormatter);
+        new NumberDataConverter<>(csvIntegerFormatter);
 ```
 
 Finally, for simplicity, we use ISO date/time format:
 
 ```java
 DataConverter<LocalDateTime> csvDateTimeDataConverter = 
-		(s) -> s == null ? null : s.toString().replaceAll("T", " ");
+        (s) -> s == null ? null : s.toString().replaceAll("T", " ");
 ```
 
 ### The cell formatter
@@ -92,12 +92,12 @@ Although it is not strictly required, we will create a very special cell formatt
 ```java
 CellContentFormatter csvCellContentFormatter = new CellContentFormatter.Builder()
     .withEllipsesDecorator(
-      		new EllipsisDecorator.Builder().withEllipsisSign("").build())
+              new EllipsisDecorator.Builder().withEllipsisSign("").build())
     .withCellAlignment(new CellAlignment() {
-      	@Override
-       	public String align(String data, int width) {
-       		return data;
-       	}
+          @Override
+           public String align(String data, int width) {
+               return data;
+           }
     })
     .build();
 ```
@@ -108,36 +108,36 @@ Finally, we assemble the whole configuration.
 
 ```java
 TableFormatter<Data> formatter = new TableFormatter.Builder<Data>()
-		.withHeaderConverter(new CsvStringDataConverter<String>())
-		.withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.EMPTY)
-				.withUniformRow(new RowSpec('\0', CSV_DELIMITER, '\0'))
-				.withDrawVerticalSeparator(true)
-				.build())
-		.withColumn(new ColumnDefinition.StatelessBuilder<Data, String>()
-				.withTitle("Name")
-				.withCellContentFormatter(csvCellContentFormatter)
-				.withDataConverter(new CsvStringDataConverter<>())
-				.withDataExtractor(d -> d.getString())
-				.build())
-		.withColumn(new ColumnDefinition.StatelessBuilder<Data, LocalDateTime>()
-				.withTitle("Date")
-				.withCellContentFormatter(csvCellContentFormatter)
-				.withDataConverter(csvDateTimeDataConverter)
-				.withDataExtractor(d -> d.getDateTime())
-				.build())
-		.withColumn(new ColumnDefinition.StatelessBuilder<Data, Integer>()
-				.withTitle("Integer")
-				.withCellContentFormatter(csvCellContentFormatter)
-				.withDataConverter(csvIntegerConverter)
-				.withDataExtractor(d -> d.getInteger())
-				.build())
-		.withColumn(new ColumnDefinition.StatelessBuilder<Data, Double>()
-				.withTitle("Double")
-				.withCellContentFormatter(csvCellContentFormatter)
-				.withDataConverter(csvDoubleConverter)
-				.withDataExtractor(d -> d.getDouble())
-				.build())
-		.build();
+        .withHeaderConverter(new CsvStringDataConverter<String>())
+        .withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.EMPTY)
+                .withUniformRow(new RowSpec('\0', CSV_DELIMITER, '\0'))
+                .withDrawVerticalSeparator(true)
+                .build())
+        .withColumn(new ColumnDefinition.StatelessBuilder<Data, String>()
+                .withTitle("Name")
+                .withCellContentFormatter(csvCellContentFormatter)
+                .withDataConverter(new CsvStringDataConverter<>())
+                .withDataExtractor(d -> d.getString())
+                .build())
+        .withColumn(new ColumnDefinition.StatelessBuilder<Data, LocalDateTime>()
+                .withTitle("Date")
+                .withCellContentFormatter(csvCellContentFormatter)
+                .withDataConverter(csvDateTimeDataConverter)
+                .withDataExtractor(d -> d.getDateTime())
+                .build())
+        .withColumn(new ColumnDefinition.StatelessBuilder<Data, Integer>()
+                .withTitle("Integer")
+                .withCellContentFormatter(csvCellContentFormatter)
+                .withDataConverter(csvIntegerConverter)
+                .withDataExtractor(d -> d.getInteger())
+                .build())
+        .withColumn(new ColumnDefinition.StatelessBuilder<Data, Double>()
+                .withTitle("Double")
+                .withCellContentFormatter(csvCellContentFormatter)
+                .withDataConverter(csvDoubleConverter)
+                .withDataExtractor(d -> d.getDouble())
+                .build())
+        .build();
 ```
 
 This is rather straighforward. The only part to notice, how we define the border formatter to add the cell delimiter and use no other decorations.
@@ -151,7 +151,7 @@ List<Data> data = new ArrayList<>();
 data.add(new Data("alma", LocalDateTime.now(), 42, Math.PI));
 data.add(new Data(null, null, 7000, 2d / 3));
 data.add(new Data("banana \"juice\"", LocalDateTime.now().minus(100, ChronoUnit.HOURS),
-		-42, 5d));
+        -42, 5d));
 ```
 
 Finally applying the formatter on it:

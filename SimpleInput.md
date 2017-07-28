@@ -13,7 +13,7 @@ Under the hood it calls the following function:
 
 ```java
 public String apply(List<D> data) {
-	return applyToInput(InputBuilder.<D> convertFromVersion1(showAggregation, data));
+    return applyToInput(InputBuilder.<D> convertFromVersion1(showAggregation, data));
 }
 ```
 

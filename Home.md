@@ -95,13 +95,13 @@ TableFormatter<JavaDocDemoRecord> formatter = new TableFormatter.Builder<JavaDoc
     .withShowAggregation(true)
     .withSeparateDataWithLines(true)
     .withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.ASCII_LINEDRAW_DOUBLE)
-    			.build())
+                .build())
     .withColumn(new ColumnDefinition.StatelessBuilder<JavaDocDemoRecord, String>()
                 .withTitle("Fruit")
                 .withAggregateRowConstant("TOTAL")
                 .withDataExtractor(o -> o.getFruit())
                 .withCellContentFormatter(
-                		new CellContentFormatter.Builder().withMinWidth(8).build())
+                        new CellContentFormatter.Builder().withMinWidth(8).build())
                 .build())
     .withColumn(new ColumnDefinition.StatefulBuilder<JavaDocDemoRecord,
                 JavaDocDemoAggregator, Double>()
@@ -122,32 +122,32 @@ Let's see this in details:
 First of all, we will have a `TableFormatter` instance for our business class `JavaDocDemoRecord`. 
 
 ```java
-	.withHeading("Java doc demo")
+    .withHeading("Java doc demo")
 ```
 
 Each table may have a heading, which is technically a titlebar for the table. This heading is displayed at the top of the table, above the header line as a single column line. By giving it a value implicitly allowing it to be displayed.
 
 ```java
-	.withShowAggregation(true)
+    .withShowAggregation(true)
 ```
 
 By default, there is no aggregation line added to the table, but we would like to display a sum, so we turn it on.
 
 ```java
-	.withSeparateDataWithLines(true)
+    .withSeparateDataWithLines(true)
 ```
 
 We could choose to add or omit lines between rows of data. By default, there will be no lines added, but we turn it on.
 
 ```java
-	.withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.ASCII_LINEDRAW_DOUBLE)
-    			.build())
+    .withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.ASCII_LINEDRAW_DOUBLE)
+                .build())
 ```
 
 For this example, we would use a border preset without any further customization.
 
 ```java
- 	.withColumn(new ColumnDefinition.StatelessBuilder<JavaDocDemoRecord, String>()
+     .withColumn(new ColumnDefinition.StatelessBuilder<JavaDocDemoRecord, String>()
                 [...]
                 .build())
 ```
@@ -173,8 +173,8 @@ By default, the aggregated value of any non-stateful column is null. But we can 
 Here is our connection to the business class. The data extractor is an implementation of the `DataExtractor` interface, but for stateless columns, we could inject our closure directly.
 
 ```java
-	.withCellContentFormatter(
-                		new CellContentFormatter.Builder().withMinWidth(8).build())
+    .withCellContentFormatter(
+                        new CellContentFormatter.Builder().withMinWidth(8).build())
 ```
 
 Finally, we define the cell formatter. We will use the default formatter (left aligned), but give the column a minimal width constraint.
@@ -182,7 +182,7 @@ Finally, we define the cell formatter. We will use the default formatter (left a
 Now, let's see the other column!
 
 ```java
-	.withColumn(new ColumnDefinition.StatefulBuilder<JavaDocDemoRecord,
+    .withColumn(new ColumnDefinition.StatefulBuilder<JavaDocDemoRecord,
                 JavaDocDemoAggregator, Double>()
                 [...]
                 .build())
@@ -199,12 +199,12 @@ Let's look into the fields of this configuration!
 There is nothing new in setting the title of the column.
 
 ```java
-            	.withCellContentFormatter(CellContentFormatter.rightAlignedCell())
+                .withCellContentFormatter(CellContentFormatter.rightAlignedCell())
 ```
 Here we will use the default right aligned cell formatter.
 
 ```java
-            	.withDataConverter(NumberDataConverter.defaultDoubleFormatter())
+                .withDataConverter(NumberDataConverter.defaultDoubleFormatter())
 ```
 We will use the default double formatter with its default settings (2 fractional digits).
 
@@ -226,7 +226,7 @@ Let's produce some input values:
     data.add(new JavaDocDemoRecord("apple", 120.5d));
     data.add(new JavaDocDemoRecord("banana", 20.119d));
     data.add(null);
-    data.add(new JavaDocDemoRecord("cherry", 1551d));	
+    data.add(new JavaDocDemoRecord("cherry", 1551d));    
 ```
 
 Note the third null value. This marks a place where separator line should be inserted. The separator line is differs from the inter-row line we allowed for the table. A separator line makes it possible to insert lines into the output between rows to split it into parts.
@@ -235,7 +235,7 @@ Now, we have a configured table formatter  and some input data. We have nothing 
 
 ```java
         String s = formatter.apply(data);
-        System.out.println(s);	
+        System.out.println(s);    
 ```
 
 We are ready. The output on the console would be something like this:
@@ -260,7 +260,7 @@ Let's just alter the configuration by choosing another border preset and removin
 
 ```java
 TableFormatter<JavaDocDemoRecord> formatter = new TableFormatter.Builder<JavaDocDemoRecord>()
-	.withHeading("Java doc demo")
+    .withHeading("Java doc demo")
     .withShowAggregation(true)
 //  .withSeparateDataWithLines(true)
     .withBorderFormatter(new BorderFormatter.Builder(DefaultFormatters.NO_VERTICAL).build())

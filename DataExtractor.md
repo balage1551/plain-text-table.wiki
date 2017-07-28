@@ -16,11 +16,11 @@ Let's take this business class:
 
 ```java
 public class User {
-	[...]
-	public int getId() { ... }
-	public String getFirstName() { ... }
-	public String getLastName() { ... }
-	public Set<String> getEmailAddresses() { ... }
+    [...]
+    public int getId() { ... }
+    public String getFirstName() { ... }
+    public String getLastName() { ... }
+    public Set<String> getEmailAddresses() { ... }
 }
 ```
 
@@ -59,25 +59,25 @@ Also, there are a few convenient static factory functions in `ColumnDefinition` 
 
 ```java
 public static <D, T> ColumnDefinition<D, Void, T> createSimpleStateless(
-  					String title, Function<D, T> dataExtractorCallback)
+                      String title, Function<D, T> dataExtractorCallback)
 ```
 
 which creates a left aligned column with the given title. With the overloaded version of the column you can even specify the alignment of the column:
 
 ```java
 public static <D, T> ColumnDefinition<D, Void, T> createSimpleStateless(
-  					String title, CellContentFormatter cellFormatter,
-            		Function<D, T> dataExtractorCallback)
+                      String title, CellContentFormatter cellFormatter,
+                    Function<D, T> dataExtractorCallback)
 ```
 
 The use of these functions are straightforward:
 
 ```java
 .withColumn(ColumnDefinition.<BusinessObject, Integer> createSimpleStateless("Crates", 
- 						(d) -> d.getCrates()));
+                         (d) -> d.getCrates()));
 
 .withColumn(ColumnDefinition.<BusinessObject, Integer> createSimpleStateless("Crates", 
- 						CellContentFormatter.rightAlignedCell(), (d) -> d.getCrates()));
+                         CellContentFormatter.rightAlignedCell(), (d) -> d.getCrates()));
 ```
 
 ## The stateful extractor
@@ -140,7 +140,7 @@ To achive this, first we need a very simple state object to keep the state infor
 
 ```java
 protected static class StateCounter {
-	public int count;
+    public int count;
 }
 
 ```
