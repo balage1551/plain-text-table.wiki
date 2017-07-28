@@ -76,5 +76,8 @@ Let's have a look under the hood.
 To read more about the above steps, follow the links below:
 
 - [Data extractor](DataExtractor)
-- ​
+- [Cell formatter](CellFormatter)
+- [Broder formatter](BorderFormatter)
+- [Data converter](DataConverter)
+
 

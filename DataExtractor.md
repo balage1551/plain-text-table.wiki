@@ -153,7 +153,7 @@ builder.withColumn(new ColumnDefinition.StatefulBuilder<BusinessObject, StateCou
     .withDataExtractor(new StatefulDataExtractor<>((r, s) -> {
         s.count += r.getCrates();
         return s.count;
-    }, StateCounter::new, (s) -> null))
+    }, StateCounter::new, (k, s) -> null))
     .build());
 ```
 
@@ -192,11 +192,11 @@ builder.withShowAggregation(true)
                             int val = Math.abs(r.getCrates());
                             s.count += val;
                             return val;
-                        }, StateCounter::new, (s) -> s.count))
+                        }, StateCounter::new, (k, s) -> s.count))
                         .build());
 ```
 
-The `withShowAggregation` function makes the bottom aggregation row visible. In the data extractor closure, we add up the absolute value of the crates in the state object, but return the crate value instead of the aggregation. Finally, as the third parameter of the `withDataExtractor` function, we provide a `Function<S,T>` closure which returns the final aggregated value.
+The `withShowAggregation` function makes the bottom aggregation row visible. In the data extractor closure, we add up the absolute value of the crates in the state object, but return the crate value instead of the aggregation. Finally, as the third parameter of the `withDataExtractor` function, we provide a `BiFunction<S,T>` closure which returns the final aggregated value. (We ignore the key value in this example.)
 
 Let's see the result:
 
@@ -243,7 +243,7 @@ builder.withColumn(new ColumnDefinition.StatefulBuilder<BusinessObject, StatePre
                     int val = Math.abs(s.prev - r.getPosition());
                     s.prev = r.getPosition();
                     return val;
-                }, () -> new StatePrev(5), (s) -> null))
+                }, () -> new StatePrev(5), (k, s) -> null))
                 .build());
 ```
 

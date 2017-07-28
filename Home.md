@@ -12,6 +12,7 @@ This is a lightweight and highly customizable, flexible and extensible data to p
 - **Different layout presets:** you can pick from one of the out-of-box layouts and use it as is, or tweak it for your needs.
 - **Sensible default values for easy prototyping:** use defaults for quick output then fine tune it later.
 - **Stateful columns and aggregation:** columns may maintain state information and provide aggregated values (such as sum).
+- **Multiple level of aggregation:** columns can be aggregated in multiple levels (subtotals).
 
 **<u>Main architectural features:</u>**
 
@@ -34,9 +35,8 @@ PTT follows a concept to allow easy user data to table conversion for any possib
 These are the planned features for the next releases:
 
 - [ ] CSV export
-- [ ] Ignore header (headless tables)
 - [ ] Export/inport configuration
-- [ ] Multiple aggregation lines/subtotal rows
+- [ ] InputBuilder automation for common tasks
 
 ## The concept behind
 
@@ -112,7 +112,7 @@ TableFormatter<JavaDocDemoRecord> formatter = new TableFormatter.Builder<JavaDoc
                   double v = o.getQuantity();
                   s.sum += v;
                   return v;
-                }, () -> new JavaDocDemoAggregator(), (s) -> s.sum))
+                }, () -> new JavaDocDemoAggregator(), (k, s) -> s.sum))
                 .build())
     .build();
 ```
@@ -213,7 +213,7 @@ We will use the default double formatter with its default settings (2 fractional
               double v = o.getQuantity();
               s.sum += v;
               return v;
-            }, () -> new JavaDocDemoAggregator(), (s) -> s.sum))
+            }, () -> new JavaDocDemoAggregator(), (k, s) -> s.sum))
 ```
 The data extractor of this column is slightly more complex. We have to maintain the state object, by adding the quantity to it. Also a state object initilaizer and aggregation extraction closures had to be provided.
 

@@ -1,5 +1,10 @@
 * [The concepts](Guide)
 
+* Input processing
+
+  * [The simple way](SimpleInput)
+  * [Using multiple aggregators](MultipleAggregation) 
+
 * The components
 
   * [The data extractor](DataExtractor)
